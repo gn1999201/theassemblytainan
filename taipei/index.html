@@ -93,6 +93,16 @@
   .todo{ color:var(--gold); font-weight:600; }
   .btn{ display:inline-block; text-decoration:none; background:var(--brick); color:var(--paper); padding:12px 22px; border-radius:3px; font-weight:600; }
   .banner{ background:var(--gold); color:var(--ink); text-align:center; font-size:0.82rem; font-weight:600; padding:6px 12px; }
+  .apply-form{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+  .apply-form .full{ grid-column:1/-1; }
+  .apply-form label{ display:block; font-size:0.85rem; color:var(--paper-dim); margin-bottom:4px; }
+  .apply-form input,.apply-form select,.apply-form textarea{ width:100%; font:inherit; color:var(--paper); background:var(--ink-soft); border:1px solid rgba(239,235,218,0.25); border-radius:3px; padding:10px 12px; }
+  .apply-form textarea{ min-height:90px; }
+  .apply-form .chk{ display:flex; align-items:center; gap:8px; }
+  .apply-form .chk input{ width:16px; height:16px; padding:0; }
+  @media (max-width:600px){ .apply-form{ grid-template-columns:1fr; } }
+  .btn{ border:0; cursor:pointer; font:inherit; font-weight:600; }
+  .btn:disabled{ opacity:.6; cursor:default; }
   .cities{ display:flex; gap:8px; align-items:center; }
   .cities a{ color:var(--paper-dim); text-decoration:none; font-size:0.85rem; }
   .cities a.on{ color:var(--paper); font-weight:600; }
@@ -117,7 +127,30 @@
     </div>
     <div class="gallery"><img src="/taipei/img/living-dining.jpg" alt="客廳與餐桌" loading="eager"><img src="/taipei/img/bedroom.jpg" alt="臥室" loading="eager"><img src="/taipei/img/tv-wall.jpg" alt="電視牆與收納" loading="lazy"><img src="/taipei/img/living-window.jpg" alt="客廳採光" loading="lazy"><img src="/taipei/img/nook.jpg" alt="玄關擺設" loading="lazy"><img src="/taipei/img/bedside.jpg" alt="床頭櫃一角" loading="lazy"></div>
     <section class="block"><h2>公寓概覽</h2><ul class="facts"><li><span>區域</span><span class="todo">【待補：行政區 / 最近捷運站】</span></li><li><span>房型</span><span class="todo">【待補】</span></li><li><span>可住人數</span><span class="todo">【待補】</span></li><li><span>租金</span><span class="todo">【待補】</span></li><li><span>最短租期</span><span class="todo">【待補】</span></li><li><span>設施</span><span class="todo">【待補：網路、水電、廚房、洗衣機等】</span></li></ul></section>
-    <section class="block"><h2>線上申請</h2><p class="lead">台北房源尚未開放申請，歡迎先留下聯絡方式。</p><p><a class="btn" href="#">聯絡我們（待補 LINE / Email）</a></p></section>
+    <section class="block"><h2>線上申請</h2><p class="lead">告訴我們你的入住計畫，我們會以 Email 或 LINE／WhatsApp 與你聯繫。</p><form class="apply-form" id="applyForm">
+<input type="hidden" name="room" value="Taipei">
+<div><label>姓名</label><input name="name" required></div>
+<div><label>國籍</label><input name="country" required></div>
+<div><label>學校／身分</label><input name="school"></div>
+<div><label>入住人數</label><select name="occupants" required><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div><label>預計入住日期</label><input name="movein" type="date"></div>
+<div class="chk"><input type="checkbox" id="flex" name="flexible_dates"><label for="flex" style="margin:0">日期還沒確定，先讓我留資料詢問</label></div>
+<div class="full"><label>Email</label><input name="email" type="email" required></div>
+<div><label>LINE ID（選填）</label><input name="line"></div>
+<div><label>WhatsApp 號碼（選填）</label><input name="whatsapp" type="tel"></div>
+<div class="full"><label>留言／問題</label><textarea name="message"></textarea></div>
+<div class="full"><button class="btn" type="submit">送出申請</button> <span id="formMsg"></span></div>
+</form>
+<script>
+document.getElementById('applyForm').addEventListener('submit',function(e){
+  e.preventDefault();var form=this,m=document.getElementById('formMsg'),b=form.querySelector('button');
+  b.disabled=true;m.textContent='送出中…';
+  fetch('https://script.google.com/macros/s/AKfycbyIa2zMRIBo5nDIP--sbrwD78BEOZ3xDdcvimQW-XUTvGoE1Kr5nN6luKZs9jNLb-kXSQ/exec',{method:'POST',mode:'no-cors',body:new FormData(form)})
+   .then(function(){m.textContent='已收到你的申請，謝謝！';form.reset();})
+   .catch(function(){m.textContent='送出時發生問題，請再試一次。';})
+   .finally(function(){b.disabled=false;});
+});
+</script></section>
     <section class="block"><a class="card-cta" href="/">看看台南 The Assembly Tainan →</a></section>
   </main>
   <footer>&copy; 2026 The Assembly · 台北市，詳細地址於確認訂房後提供</footer>

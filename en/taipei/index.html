@@ -93,6 +93,16 @@
   .todo{ color:var(--gold); font-weight:600; }
   .btn{ display:inline-block; text-decoration:none; background:var(--brick); color:var(--paper); padding:12px 22px; border-radius:3px; font-weight:600; }
   .banner{ background:var(--gold); color:var(--ink); text-align:center; font-size:0.82rem; font-weight:600; padding:6px 12px; }
+  .apply-form{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+  .apply-form .full{ grid-column:1/-1; }
+  .apply-form label{ display:block; font-size:0.85rem; color:var(--paper-dim); margin-bottom:4px; }
+  .apply-form input,.apply-form select,.apply-form textarea{ width:100%; font:inherit; color:var(--paper); background:var(--ink-soft); border:1px solid rgba(239,235,218,0.25); border-radius:3px; padding:10px 12px; }
+  .apply-form textarea{ min-height:90px; }
+  .apply-form .chk{ display:flex; align-items:center; gap:8px; }
+  .apply-form .chk input{ width:16px; height:16px; padding:0; }
+  @media (max-width:600px){ .apply-form{ grid-template-columns:1fr; } }
+  .btn{ border:0; cursor:pointer; font:inherit; font-weight:600; }
+  .btn:disabled{ opacity:.6; cursor:default; }
   .cities{ display:flex; gap:8px; align-items:center; }
   .cities a{ color:var(--paper-dim); text-decoration:none; font-size:0.85rem; }
   .cities a.on{ color:var(--paper); font-weight:600; }
@@ -117,7 +127,30 @@
     </div>
     <div class="gallery"><img src="/taipei/img/living-dining.jpg" alt="Living and dining area" loading="eager"><img src="/taipei/img/bedroom.jpg" alt="Bedroom" loading="eager"><img src="/taipei/img/tv-wall.jpg" alt="TV wall and storage" loading="lazy"><img src="/taipei/img/living-window.jpg" alt="Bright living room" loading="lazy"><img src="/taipei/img/nook.jpg" alt="Entry display shelf" loading="lazy"><img src="/taipei/img/bedside.jpg" alt="Bedside drawers" loading="lazy"></div>
     <section class="block"><h2>The apartment</h2><ul class="facts"><li><span>District</span><span class="todo">[TODO: district / nearest MRT]</span></li><li><span>Rooms</span><span class="todo">[TODO]</span></li><li><span>Sleeps</span><span class="todo">[TODO]</span></li><li><span>Rate</span><span class="todo">[TODO]</span></li><li><span>Minimum stay</span><span class="todo">[TODO]</span></li><li><span>Amenities</span><span class="todo">[TODO: Wi-Fi, utilities, kitchen, laundry…]</span></li></ul></section>
-    <section class="block"><h2>Apply online</h2><p class="lead">Taipei is not open for applications yet — leave your contact and we will be in touch.</p><p><a class="btn" href="#">Contact us (LINE / Email TBD)</a></p></section>
+    <section class="block"><h2>Apply online</h2><p class="lead">Tell us about your stay and we will follow up by email, LINE or WhatsApp.</p><form class="apply-form" id="applyForm">
+<input type="hidden" name="room" value="Taipei">
+<div><label>Full name</label><input name="name" required></div>
+<div><label>Nationality</label><input name="country" required></div>
+<div><label>University / status</label><input name="school"></div>
+<div><label>Number of occupants</label><select name="occupants" required><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div><label>Preferred move-in date</label><input name="movein" type="date"></div>
+<div class="chk"><input type="checkbox" id="flex" name="flexible_dates"><label for="flex" style="margin:0">Dates not set yet — just want to leave my info</label></div>
+<div class="full"><label>Email</label><input name="email" type="email" required></div>
+<div><label>LINE ID (optional)</label><input name="line"></div>
+<div><label>WhatsApp number (optional)</label><input name="whatsapp" type="tel"></div>
+<div class="full"><label>Message / questions</label><textarea name="message"></textarea></div>
+<div class="full"><button class="btn" type="submit">Submit application</button> <span id="formMsg"></span></div>
+</form>
+<script>
+document.getElementById('applyForm').addEventListener('submit',function(e){
+  e.preventDefault();var form=this,m=document.getElementById('formMsg'),b=form.querySelector('button');
+  b.disabled=true;m.textContent='Submitting…';
+  fetch('https://script.google.com/macros/s/AKfycbyIa2zMRIBo5nDIP--sbrwD78BEOZ3xDdcvimQW-XUTvGoE1Kr5nN6luKZs9jNLb-kXSQ/exec',{method:'POST',mode:'no-cors',body:new FormData(form)})
+   .then(function(){m.textContent='Thanks! Your application has been received.';form.reset();})
+   .catch(function(){m.textContent='Something went wrong — please try again.';})
+   .finally(function(){b.disabled=false;});
+});
+</script></section>
     <section class="block"><a class="card-cta" href="/en/">See The Assembly Tainan →</a></section>
   </main>
   <footer>&copy; 2026 The Assembly · Taipei — exact address provided after booking is confirmed</footer>
